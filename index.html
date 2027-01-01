@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Home | SURA GLOBAL</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Ethiopic:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>:root {
+  --sg-bg: #080D19;
+  --sg-surface: #0E172C;
+  --sg-accent: #126BFF;
+  --sg-accent-hover: #3583FF;
+  --sg-white: #FFFFFF;
+  --sg-muted: #B6C2D6;
+  --sg-border: rgba(255, 255, 255, 0.12);
+}
+
+.sg-wrap {
+  background: var(--sg-bg);
+  color: var(--sg-white);
+  font-family: Inter, "Noto Sans Ethiopic", system-ui, -apple-system, sans-serif;
+  line-height: 1.6;
+}
+
+.sg-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.sg-nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(8, 13, 25, 0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--sg-border);
+}
+
+.sg-nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 76px;
+}
+
+.sg-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--sg-white);
+  text-decoration: none;
+}
+
+.sg-brand strong { display: block; letter-spacing: 0.08em; font-size: 1rem; }
+.sg-brand small { display: block; color: var(--sg-muted); font-size: 0.72rem; }
+
+.sg-links { display: flex; flex-wrap: wrap; gap: 16px; }
+.sg-links a {
+  color: var(--sg-muted);
+  text-decoration: none;
+  font-size: 0.88rem;
+  transition: color 0.2s ease;
+}
+.sg-links a:hover, .sg-links a.is-active { color: var(--sg-white); }
+
+.sg-nav-actions { display: flex; align-items: center; gap: 10px; }
+.sg-lang {
+  display: inline-flex;
+  border: 1px solid var(--sg-border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.sg-lang-btn {
+  background: transparent;
+  color: var(--sg-muted);
+  border: 0;
+  padding: 6px 10px;
+  cursor: pointer;
+  font-weight: 600;
+}
+.sg-lang-btn.is-active { background: var(--sg-accent); color: var(--sg-white); }
+
+.sg-burger {
+  display: none;
+  background: var(--sg-surface);
+  color: var(--sg-white);
+  border: 1px solid var(--sg-border);
+  border-radius: 8px;
+  padding: 6px 10px;
+  cursor: pointer;
+}
+
+.sg-hero {
+  padding: 96px 0 72px;
+  background: radial-gradient(circle at 80% 20%, rgba(18, 107, 255, 0.24), transparent 55%), var(--sg-bg);
+}
+
+.sg-hero-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 0.85fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.sg-pill, .sg-kicker {
+  display: inline-block;
+  color: #7EB2FF;
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.sg-hero h1 { font-size: clamp(2.3rem, 5vw, 3.8rem); line-height: 1.08; margin: 0 0 16px; }
+.sg-sub { color: var(--sg-muted); font-size: 1.15rem; max-width: 56ch; margin-bottom: 28px; }
+.sg-cta-row { display: flex; flex-wrap: wrap; gap: 14px; }
+
+.sg-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 22px;
+  border-radius: 10px;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+.sg-btn:hover { transform: translateY(-2px); }
+.sg-btn-primary { background: var(--sg-accent); color: var(--sg-white); }
+.sg-btn-primary:hover { background: var(--sg-accent-hover); }
+.sg-btn-ghost { border-color: var(--sg-border); color: var(--sg-white); background: rgba(255,255,255,0.03); }
+
+.sg-hero-panel { display: grid; gap: 14px; }
+.sg-metric {
+  background: var(--sg-surface);
+  border: 1px solid var(--sg-border);
+  border-radius: 14px;
+  padding: 18px 20px;
+}
+.sg-metric strong { display: block; font-size: 1.1rem; }
+.sg-metric span { color: var(--sg-muted); font-size: 0.9rem; }
+
+.sg-section { padding: 80px 0; }
+.sg-band { background: #0B1222; border-top: 1px solid var(--sg-border); border-bottom: 1px solid var(--sg-border); }
+.sg-head { margin-bottom: 36px; }
+.sg-head h2 { font-size: clamp(1.7rem, 3vw, 2.4rem); margin: 0; }
+
+.sg-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.sg-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.sg-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+.sg-split { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; align-items: start; }
+
+.sg-card, .sg-panel-box, .sg-quote, .sg-form {
+  background: var(--sg-surface);
+  border: 1px solid var(--sg-border);
+  border-radius: 16px;
+  padding: 24px;
+  transition: border-color 0.25s ease, transform 0.25s ease;
+}
+.sg-card:hover { border-color: var(--sg-accent); transform: translateY(-4px); }
+
+.sg-link { display: inline-block; margin-top: 14px; color: #7EB2FF; text-decoration: none; font-weight: 600; }
+.sg-tag, .sg-sample-label {
+  display: inline-block;
+  font-size: 0.72rem;
+  color: #7EB2FF;
+  border: 1px solid rgba(18, 107, 255, 0.45);
+  padding: 3px 8px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+
+.sg-list { margin: 12px 0 0; padding-left: 18px; color: var(--sg-muted); }
+.sg-quote { margin: 0; }
+.sg-quote footer { margin-top: 12px; color: var(--sg-muted); font-size: 0.9rem; }
+
+.sg-meta-list { display: grid; gap: 8px; margin-top: 18px; color: var(--sg-muted); }
+.sg-meta-list a { color: #FFFFFF; text-decoration: underline; text-underline-offset: 3px; }
+.sg-form { display: grid; gap: 14px; }
+.sg-form label { display: grid; gap: 6px; font-size: 0.9rem; }
+.sg-form input, .sg-form textarea {
+  width: 100%;
+  background: var(--sg-bg);
+  color: var(--sg-white);
+  border: 1px solid var(--sg-border);
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+.sg-form input:focus, .sg-form textarea:focus { outline: 2px solid var(--sg-accent); border-color: transparent; }
+.sg-form-status { margin: 0; font-size: 0.9rem; color: #7EB2FF; }
+
+.sg-footer { border-top: 1px solid var(--sg-border); padding: 40px 0; }
+.sg-footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; align-items: center; }
+.sg-footer-links { display: flex; flex-wrap: wrap; gap: 16px; }
+.sg-footer-links a { color: var(--sg-muted); text-decoration: none; font-size: 0.9rem; }
+
+.sg-wa {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 60;
+  background: var(--sg-accent);
+  color: var(--sg-white);
+  text-decoration: none;
+  font-weight: 700;
+  padding: 12px 18px;
+  border-radius: 999px;
+  box-shadow: 0 12px 28px rgba(18, 107, 255, 0.45);
+}
+
+@media (max-width: 1024px) {
+  .sg-grid-4, .sg-grid-3 { grid-template-columns: repeat(2, 1fr); }
+  .sg-hero-grid, .sg-split { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 768px) {
+  .sg-burger { display: inline-flex; }
+  .sg-links {
+    display: none;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 76px;
+    background: var(--sg-bg);
+    border-bottom: 1px solid var(--sg-border);
+    padding: 18px 24px;
+    flex-direction: column;
+  }
+  .sg-links.is-open { display: flex; }
+  .sg-grid-4, .sg-grid-3, .sg-grid-2 { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<div class="sg-wrap" id="sg-top">
+  <header class="sg-nav" role="banner">
+    <div class="sg-container sg-nav-inner">
+      <a href="/" class="sg-logo" aria-label="SURA GLOBAL Home">
+        <svg width="38" height="38" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <rect width="40" height="40" rx="10" fill="#126BFF" fill-opacity="0.16" stroke="#126BFF" stroke-width="1.5"/>
+          <path d="M11 27L18.5 12H29.5L22 27H11Z" fill="#FFFFFF"/>
+          <path d="M19 29L23.5 20H30.5L26 29H19Z" fill="#126BFF"/>
+        </svg>
+        <span class="sg-brand">
+          <strong>SURA GLOBAL</strong>
+          <small data-i18n="tagline">Beyond Borders. Building the Future.</small>
+        </span>
+      </a>
+      <nav class="sg-links" aria-label="Primary Navigation">
+        <a href="/" class="is-active" data-i18n="nav_home">Home</a>
+        <a href="/about-us/" data-i18n="nav_about">About Us</a>
+        <a href="/our-services/" data-i18n="nav_services">Our Services</a>
+        <a href="/technology/" data-i18n="nav_tech">Technology</a>
+        <a href="/digital-marketing/" data-i18n="nav_mkt">Digital Marketing</a>
+        <a href="/global-business/" data-i18n="nav_global">Global Business</a>
+        <a href="/portfolio/" data-i18n="nav_portfolio">Portfolio</a>
+        <a href="/contact-us/" data-i18n="nav_contact">Contact Us</a>
+      </nav>
+      <div class="sg-nav-actions">
+        <div class="sg-lang" role="group" aria-label="Language switcher">
+          <button type="button" class="sg-lang-btn is-active" data-lang="en">EN</button>
+          <button type="button" class="sg-lang-btn" data-lang="am">አማ</button>
+        </div>
+        <button type="button" class="sg-burger" id="sgBurger" aria-label="Toggle Menu" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="sg-hero">
+    <div class="sg-container sg-hero-grid">
+      <div>
+        <span class="sg-pill" data-i18n="hero_pill">SURA GLOBAL • INTERNATIONAL MULTI-SERVICE</span>
+        <h1 data-i18n="hero_h1">BUILDING A GLOBAL FUTURE.</h1>
+        <p class="sg-sub" data-i18n="hero_sub">Technology, Marketing and Business Solutions Without Borders.</p>
+        <div class="sg-cta-row">
+          <a href="#sg-contact" class="sg-btn sg-btn-primary" data-i18n="cta_start">Get Started</a>
+          <a href="/our-services/" class="sg-btn sg-btn-ghost" data-i18n="cta_explore">Explore Services</a>
+        </div>
+      </div>
+      <div class="sg-hero-panel">
+        <div class="sg-metric"><strong data-i18n="m1_title">4 Divisions</strong><span data-i18n="m1_desc">Marketing, Tech, Global Advisory, Multi-Service</span></div>
+        <div class="sg-metric"><strong data-i18n="m2_title">Bilingual Ready</strong><span data-i18n="m2_desc">English &amp; Amharic (አማርኛ) corporate presence</span></div>
+        <div class="sg-metric"><strong data-i18n="m3_title">Dubai &amp; Global Ready</strong><span data-i18n="m3_desc">Cross-border delivery &amp; remote operations</span></div>
+      </div>
+    </div>
+  </section>
+  <section class="sg-section" id="sg-services">
+    <div class="sg-container">
+      <div class="sg-head"><span class="sg-kicker" data-i18n="srv_kicker">CORE DIVISIONS</span><h2 data-i18n="srv_title">Four Integrated Business Divisions</h2></div>
+      <div class="sg-grid-4">
+        <article class="sg-card"><h3 data-i18n="d1_title">Digital Marketing</h3><p data-i18n="d1_desc">Social media management, branding, advertising and content creation.</p><a href="/digital-marketing/" class="sg-link" data-i18n="learn_more">Explore Division →</a></article>
+        <article class="sg-card"><h3 data-i18n="d2_title">Technology</h3><p data-i18n="d2_desc">Website development, software solutions and digital innovation.</p><a href="/technology/" class="sg-link" data-i18n="learn_more">Explore Division →</a></article>
+        <article class="sg-card"><h3 data-i18n="d3_title">Global Business</h3><p data-i18n="d3_desc">International business consulting and global partnerships.</p><a href="/global-business/" class="sg-link" data-i18n="learn_more">Explore Division →</a></article>
+        <article class="sg-card"><h3 data-i18n="d4_title">Multi-Service Solutions</h3><p data-i18n="d4_desc">Professional business support and creative services.</p><a href="/our-services/" class="sg-link" data-i18n="learn_more">Explore Division →</a></article>
+      </div>
+    </div>
+  </section>
+  <section class="sg-section sg-band" id="sg-about">
+    <div class="sg-container sg-split">
+      <div>
+        <span class="sg-kicker" data-i18n="abt_kicker">ABOUT SURA GLOBAL</span>
+        <h2 data-i18n="abt_title">Engineered for Cross-Border Scale</h2>
+        <p data-i18n="abt_p1">SURA GLOBAL unites software engineering, brand strategy, commercial consulting, and creative execution under one international standard.</p>
+        <a href="/about-us/" class="sg-btn sg-btn-ghost" data-i18n="abt_cta">Read Company Profile</a>
+      </div>
+      <div class="sg-panel-box">
+        <h3 data-i18n="val_title">Operating Standards</h3>
+        <ul class="sg-list">
+          <li data-i18n="val_1">Architecture-first web &amp; software delivery</li>
+          <li data-i18n="val_2">Measurable campaign &amp; brand systems</li>
+          <li data-i18n="val_3">Transparent partner governance</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  <section class="sg-section" id="sg-portfolio">
+    <div class="sg-container">
+      <div class="sg-head"><span class="sg-kicker" data-i18n="pf_kicker">PORTFOLIO SHOWCASE</span><h2 data-i18n="pf_title">Selected Concepts &amp; Case Slots</h2></div>
+      <div class="sg-grid-3">
+        <article class="sg-card"><span class="sg-tag">[SAMPLE / CONCEPT]</span><h3>Enterprise Web Architecture</h3><p data-i18n="pf_1">Multi-region responsive platform structure. [REPLACE WITH VERIFIED CLIENT CASE]</p></article>
+        <article class="sg-card"><span class="sg-tag">[SAMPLE / CONCEPT]</span><h3>Cross-Channel Brand System</h3><p data-i18n="pf_2">Unified identity, paid media creative, and analytics reporting.</p></article>
+        <article class="sg-card"><span class="sg-tag">[SAMPLE / CONCEPT]</span><h3>Market Entry Advisory</h3><p data-i18n="pf_3">Partner sourcing and operational readiness framework.</p></article>
+      </div>
+    </div>
+  </section>
+  <section class="sg-section sg-band" id="sg-testimonials">
+    <div class="sg-container">
+      <div class="sg-head"><span class="sg-kicker">SAMPLE TESTIMONIALS — FOR LAYOUT PREVIEW ONLY</span><h2 data-i18n="t_title">Illustrative Client Feedback</h2></div>
+      <div class="sg-grid-2">
+        <blockquote class="sg-quote"><span class="sg-sample-label">SAMPLE TESTIMONIAL (REPLACE BEFORE LAUNCH)</span><p data-i18n="t_1">“Clear communication, structured milestones, and a cohesive digital presence across markets.”</p><footer>— Sample Partner A</footer></blockquote>
+        <blockquote class="sg-quote"><span class="sg-sample-label">SAMPLE TESTIMONIAL (REPLACE BEFORE LAUNCH)</span><p data-i18n="t_2">“Their combined marketing and technical execution shortened our launch cycle.”</p><footer>— Sample Client B</footer></blockquote>
+      </div>
+    </div>
+  </section>
+  <section class="sg-section" id="sg-contact">
+    <div class="sg-container sg-split">
+      <div>
+        <span class="sg-kicker" data-i18n="c_kicker">CONTACT SURA GLOBAL</span>
+        <h2 data-i18n="c_title">Start a Global Conversation</h2>
+        <p data-i18n="c_desc">Share your scope across technology, marketing, or international expansion.</p>
+        <div class="sg-meta-list">
+          <div><strong>Email:</strong> <a href="mailto:Siraajqaasim909@gmail.com">Siraajqaasim909@gmail.com</a></div>
+          <div><strong>Instagram:</strong> <a href="https://instagram.com/S.u.r.a.j_sk" target="_blank" rel="noopener noreferrer">@S.u.r.a.j_sk</a></div>
+          <div><strong>WhatsApp:</strong> <a href="https://wa.me/971509356845" target="_blank" rel="noopener noreferrer">+971509356845</a></div>
+          <div><strong>Office:</strong> Dubai, United Arab Emirates (Editable)</div>
+        </div>
+      </div>
+      <form class="sg-form" id="sgContactForm" novalidate>
+        <label><span data-i18n="f_name">Full Name</span><input type="text" name="name" required placeholder="Your name" /></label>
+        <label><span data-i18n="f_email">Email Address</span><input type="email" name="email" required placeholder="name@company.com" /></label>
+        <label><span data-i18n="f_subject">Subject</span><input type="text" name="subject" required placeholder="Technology / Marketing / Partnership" /></label>
+        <label><span data-i18n="f_msg">Message</span><textarea name="message" rows="4" required placeholder="Project goals, timeline, and regions..."></textarea></label>
+        <button type="submit" class="sg-btn sg-btn-primary" data-i18n="f_submit">Send Inquiry</button>
+        <p class="sg-form-status" id="sgFormStatus" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  <footer class="sg-footer">
+    <div class="sg-container sg-footer-inner">
+      <div>
+        <strong>SURA GLOBAL</strong>
+        <p data-i18n="tagline">Beyond Borders. Building the Future.</p>
+      </div>
+      <div class="sg-footer-links">
+        <a href="/about-us/">About Us</a>
+        <a href="/our-services/">Our Services</a>
+        <a href="/technology/">Technology</a>
+        <a href="/digital-marketing/">Digital Marketing</a>
+        <a href="/global-business/">Global Business</a>
+        <a href="/portfolio/">Portfolio</a>
+        <a href="/contact-us/">Contact Us</a>
+      </div>
+      <small>© <span id="sgYear">2027</span> SURA GLOBAL • Siraajqaasim909@gmail.com • @S.u.r.a.j_sk • +971509356845</small>
+    </div>
+  </footer>
+
+  <a
+    href="https://wa.me/971509356845?text=Hello%20SURA%20GLOBAL%2C%20I%20would%20like%20to%20discuss%20a%20project."
+    class="sg-wa"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Chat on WhatsApp"
+  >WhatsApp</a>
+</div>
+<script>(() => {
+  const I18N = {
+    en: {
+      tagline: "Beyond Borders. Building the Future.",
+      nav_home: "Home", nav_about: "About Us", nav_services: "Our Services",
+      nav_tech: "Technology", nav_mkt: "Digital Marketing", nav_global: "Global Business",
+      nav_portfolio: "Portfolio", nav_contact: "Contact Us",
+      hero_pill: "SURA GLOBAL • INTERNATIONAL MULTI-SERVICE",
+      hero_h1: "BUILDING A GLOBAL FUTURE.",
+      hero_sub: "Technology, Marketing and Business Solutions Without Borders.",
+      cta_start: "Get Started", cta_explore: "Explore Services",
+      m1_title: "4 Divisions", m1_desc: "Marketing, Tech, Global Advisory, Multi-Service",
+      m2_title: "Bilingual Ready", m2_desc: "English & Amharic (አማርኛ) corporate presence",
+      m3_title: "Dubai & Global Ready", m3_desc: "Cross-border delivery & remote operations",
+      srv_kicker: "CORE DIVISIONS", srv_title: "Four Integrated Business Divisions",
+      d1_title: "Digital Marketing", d1_desc: "Social media management, branding, advertising and content creation.",
+      d2_title: "Technology", d2_desc: "Website development, software solutions and digital innovation.",
+      d3_title: "Global Business", d3_desc: "International business consulting and global partnerships.",
+      d4_title: "Multi-Service Solutions", d4_desc: "Professional business support and creative services.",
+      learn_more: "Explore Division →",
+      abt_kicker: "ABOUT SURA GLOBAL", abt_title: "Engineered for Cross-Border Scale",
+      abt_p1: "SURA GLOBAL unites software engineering, brand strategy, commercial consulting, and creative execution under one international standard.",
+      abt_cta: "Read Company Profile",
+      val_title: "Operating Standards",
+      val_1: "Architecture-first web & software delivery",
+      val_2: "Measurable campaign & brand systems",
+      val_3: "Transparent partner governance",
+      pf_kicker: "PORTFOLIO SHOWCASE", pf_title: "Selected Concepts & Case Slots",
+      pf_1: "Multi-region responsive platform structure. [REPLACE WITH VERIFIED CLIENT CASE]",
+      pf_2: "Unified identity, paid media creative, and analytics reporting.",
+      pf_3: "Partner sourcing and operational readiness framework.",
+      t_title: "Illustrative Client Feedback",
+      t_1: "“Clear communication, structured milestones, and a cohesive digital presence across markets.”",
+      t_2: "“Their combined marketing and technical execution shortened our launch cycle.”",
+      c_kicker: "CONTACT SURA GLOBAL", c_title: "Start a Global Conversation",
+      c_desc: "Share your scope across technology, marketing, or international expansion.",
+      f_name: "Full Name", f_email: "Email Address", f_subject: "Subject", f_msg: "Message", f_submit: "Send Inquiry",
+      form_sent: "Inquiry prepared. Connect WPForms/CF7 or endpoint for server delivery."
+    },
+    am: {
+      tagline: "ከድንበር ባሻገር። የነገውን እንገነባለን።",
+      nav_home: "መነሻ", nav_about: "ስለ እኛ", nav_services: "አገልግሎቶቻችን",
+      nav_tech: "ቴክኖሎጂ", nav_mkt: "ዲጂታል ማርኬቲንግ", nav_global: "ዓለም አቀፍ ንግድ",
+      nav_portfolio: "ፖርትፎሊዮ", nav_contact: "ያግኙን",
+      hero_pill: "ሱራ ግሎባል • ዓለም አቀፍ ባለብዙ አገልግሎት",
+      hero_h1: "ዓለም አቀፍ የነገ ራዕይን እንገነባለን።",
+      hero_sub: "ቴክኖሎጂ፣ ማርኬቲንግ እና የንግድ መፍትሔዎች ያለ ድንበር።",
+      cta_start: "ይጀምሩ", cta_explore: "አገልግሎቶችን ይመልከቱ",
+      m1_title: "4 ክፍሎች", m1_desc: "ማርኬቲንግ፣ ቴክኖሎጂ፣ ዓለም አቀፍ ምክር፣ ባለብዙ አገልግሎት",
+      m2_title: "ሁለት ቋንቋ", m2_desc: "እንግሊዝኛ እና አማርኛ የድርጅት ገጽታ",
+      m3_title: "ዱባይ እና ዓለም አቀፍ", m3_desc: "ድንበር ተሻጋሪ አቅርቦት እና የርቀት አሠራር",
+      srv_kicker: "ዋና ክፍሎች", srv_title: "አራት የተቀናጁ የንግድ ክፍሎች",
+      d1_title: "ዲጂታል ማርኬቲንግ", d1_desc: "የማህበራዊ ሚዲያ አስተዳደር፣ ብራንዲንግ፣ ማስታወቂያ እና ይዘት ፈጠራ።",
+      d2_title: "ቴክኖሎጂ", d2_desc: "ድረ-ገጽ ልማት፣ የሶፍትዌር መፍትሔዎች እና ዲጂታል ፈጠራ።",
+      d3_title: "ዓለም አቀፍ ንግድ", d3_desc: "ዓለም አቀፍ የንግድ ምክር እና ዓለም አቀፍ ሽርክናዎች።",
+      d4_title: "ባለብዙ አገልግሎት መፍትሔዎች", d4_desc: "ሙያዊ የንግድ ድጋፍ እና የፈጠራ አገልግሎቶች።",
+      learn_more: "ክፍሉን ይመልከቱ →",
+      abt_kicker: "ስለ ሱራ ግሎባል", abt_title: "ለዓለም አቀፍ እድገት የተገነባ",
+      abt_p1: "ሱራ ግሎባል የሶፍትዌር ምህንድስናን፣ የብራንድ ስትራቴጂን፣ የንግድ ምክርን እና የፈጠራ አፈጻጸምን በአንድ ደረጃ ያጣምራል።",
+      abt_cta: "የድርጅቱን መገለጫ ያንብቡ",
+      val_title: "የአሠራር ደረጃዎች",
+      val_1: "በጥንካሬ የተገነባ የድረ-ገጽ እና የሶፍትዌር አቅርቦት",
+      val_2: "የሚለካ የዘመቻ እና የብራንድ ስርዓት",
+      val_3: "ግልጽ የአጋርነት አስተዳደር",
+      pf_kicker: "የሥራ ማሳያ", pf_title: "የተመረጡ ሃሳቦች እና ቦታዎች",
+      pf_1: "ባለብዙ ክልል ምላሽ ሰጪ የመድረክ መዋቅር።",
+      pf_2: "የተዋሃደ መለያ፣ የሚዲያ ፈጠራ እና የትንታኔ ሪፖርት።",
+      pf_3: "የአጋር ምንጭ እና የአሠራር ዝግጁነት ማዕቀፍ።",
+      t_title: "ናሙና የደንበኛ አስተያየት",
+      t_1: "“ግልጽ ግንኙነት፣ የተዋቀሩ ደረጃዎች እና በገበያዎች ላይ ወጥ የሆነ ዲጂታል ገጽታ።”",
+      t_2: "“የማርኬቲንግ እና የቴክኖሎጂ ቅንጅታቸው የማስጀመሪያ ጊዜያችንን አሳጥሯል።”",
+      c_kicker: "ሱራ ግሎባልን ያግኙ", c_title: "ዓለም አቀፍ ውይይት ይጀምሩ",
+      c_desc: "በቴክኖሎጂ፣ በማርኬቲንግ ወይም በዓለም አቀፍ መስፋፋት ያለዎትን ፍላጎት ያጋሩ።",
+      f_name: "ሙሉ ስም", f_email: "ኢሜይል አድራሻ", f_subject: "ርዕስ", f_msg: "መልዕክት", f_submit: "ጥያቄ ይላኩ",
+      form_sent: "ጥያቄው ተዘጋጅቷል። ለኢሜይል መላኪያ WPForms ወይም Contact Form 7 ያገናኙ።"
+    }
+  };
+
+  const applyLang = (lang) => {
+    const dict = I18N[lang] || I18N.en;
+    document.documentElement.lang = lang === "am" ? "am" : "en";
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+      const k = el.getAttribute("data-i18n");
+      if (dict[k]) el.textContent = dict[k];
+    });
+    document.querySelectorAll(".sg-lang-btn").forEach((btn) => {
+      btn.classList.toggle("is-active", btn.dataset.lang === lang);
+    });
+    try { localStorage.setItem("sg_lang", lang); } catch (_) {}
+  };
+
+  document.querySelectorAll(".sg-lang-btn").forEach((btn) => {
+    btn.addEventListener("click", () => applyLang(btn.dataset.lang));
+  });
+
+  const burger = document.getElementById("sgBurger");
+  const navLinks = document.querySelector(".sg-links");
+  if (burger && navLinks) {
+    burger.addEventListener("click", () => {
+      const open = navLinks.classList.toggle("is-open");
+      burger.setAttribute("aria-expanded", String(open));
+    });
+  }
+
+  const form = document.getElementById("sgContactForm");
+  const status = document.getElementById("sgFormStatus");
+  if (form && status) {
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+      const lang = document.documentElement.lang === "am" ? "am" : "en";
+      status.textContent = I18N[lang].form_sent;
+      form.reset();
+    });
+  }
+
+  const yr = document.getElementById("sgYear");
+  if (yr) yr.textContent = String(new Date().getFullYear());
+
+  let saved = "en";
+  try { saved = localStorage.getItem("sg_lang") || "en"; } catch (_) {}
+  applyLang(saved);
+})();
+</script>
+</body>
+</html>
